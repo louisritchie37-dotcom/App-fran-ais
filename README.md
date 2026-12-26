@@ -7,7 +7,13 @@ Application web pour apprendre le français (A1-A2), avec règles et consignes t
 - **Supabase** : `supabase/migrations` (tables et règles d'accès) `supabase/functions/join` (création de compte avec code d'invitation) et `supabase/functions/push` (rappels).
 - **Mise en ligne** : GitHub Pages (Settings > Pages > Deploy from a branch > main, / (root)) ou Netlify.
 
-## Nouveau code d'invitation
+## Publier une mise à jour
+`node scripts/release.mjs`, puis commit et push sur `main`. L'appli affiche alors « Nouvelle version disponible ».
+Si des phrases changent, refaire aussi le contenu (`build-content.mjs`) et le son (`build-audio.py`).
+
+## Codes d'invitation
+L'appli n'envoie aucun code : on le donne soi-même, ou on partage l'adresse de l'appli suivie de `#invite=MON-CODE`, qui remplit le champ.
+
 Dans l'éditeur SQL de Supabase (remplacer le code, toujours en majuscules) :
 
     insert into public.invites (code_hash, label, max_uses)
@@ -26,4 +32,5 @@ Deux notifications par jour, aux heures choisies sur chaque appareil. Une tâche
 
 ## Crédits
 supabase-js et ts-fsrs (MIT), police Figtree (OFL) : voir `vendor/LICENCES.txt`.
+Voix : modèles Piper siwis (CC BY 4.0, corpus SIWIS, Université d'Édimbourg) et upmc (CC BY-SA 4.0, corpus UPMC / MaryTTS). Les fichiers de `audio/` dits par la voix upmc sont partagés sous CC BY-SA 4.0.
 Phrases, règles et traductions : rédigées avec l'IA Claude, à relire. Aucun contenu de RFI ou de francaisfacile.com.

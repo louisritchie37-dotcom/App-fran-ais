@@ -15,7 +15,9 @@
 <body>
 <header><div class="wrap"><strong>Français</strong><button id="tr" aria-pressed="true" lang="es">Traducción al español</button></div></header>
 <main id="app"><p class="wrap pad">Chargement…</p></main>
-<nav aria-label="Navigation principale"><div class="wrap"><button data-v="home">Parcours</button><button data-v="explore">Explorer</button><button data-v="progress">Progrès</button><button data-v="account">Compte</button></div></nav>
+<nav aria-label="Navigation principale"><div class="wrap"><button data-v="home">Accueil</button><button data-v="explore">Explorer</button><button data-v="account">Compte</button></div></nav>
+<div id="note" role="alert" hidden></div>
+<div class="vh" aria-hidden="true"><label id="haptic"><input type="checkbox" switch tabindex="-1"></label></div>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="vendor/ts-fsrs.js"></script>

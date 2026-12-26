@@ -1,0 +1,1518 @@
+{
+"a1-1-r1-w1": [
+[
+"F",
+"je"
+]
+],
+"a1-1-r1-w2": [
+[
+"F",
+"tu"
+]
+],
+"a1-1-r1-w3": [
+[
+"F",
+"il"
+]
+],
+"a1-1-r1-w4": [
+[
+"F",
+"elle"
+]
+],
+"a1-1-r1-w5": [
+[
+"F",
+"nous"
+]
+],
+"a1-1-r1-w6": [
+[
+"F",
+"vous"
+]
+],
+"a1-1-r1-w7": [
+[
+"F",
+"ils"
+]
+],
+"a1-1-r1-w8": [
+[
+"F",
+"elles"
+]
+],
+"a1-1-r2-w1": [
+[
+"F",
+"être"
+]
+],
+"a1-1-r2-w2": [
+[
+"F",
+"l'étudiante"
+]
+],
+"a1-1-r2-w3": [
+[
+"F",
+"le médecin"
+]
+],
+"a1-1-r2-w4": [
+[
+"F",
+"la professeure"
+]
+],
+"a1-1-r2-w5": [
+[
+"F",
+"fatigué, fatiguée"
+]
+],
+"a1-1-r2-w6": [
+[
+"F",
+"content, contente"
+]
+],
+"a1-1-r2-w7": [
+[
+"F",
+"ici"
+]
+],
+"a1-1-r2-w8": [
+[
+"F",
+"en retard"
+]
+],
+"a1-1-r3-w1": [
+[
+"F",
+"bonjour"
+]
+],
+"a1-1-r3-w2": [
+[
+"F",
+"bonsoir"
+]
+],
+"a1-1-r3-w3": [
+[
+"F",
+"salut"
+]
+],
+"a1-1-r3-w4": [
+[
+"F",
+"au revoir"
+]
+],
+"a1-1-r3-w5": [
+[
+"F",
+"merci"
+]
+],
+"a1-1-r3-w6": [
+[
+"F",
+"s'il vous plaît"
+]
+],
+"a1-1-r3-w7": [
+[
+"F",
+"s'il te plaît"
+]
+],
+"a1-1-r3-w8": [
+[
+"F",
+"enchanté, enchantée"
+]
+],
+"a1-1-r4-w1": [
+[
+"F",
+"grand, grande"
+]
+],
+"a1-1-r4-w2": [
+[
+"F",
+"petit, petite"
+]
+],
+"a1-1-r4-w3": [
+[
+"F",
+"jeune"
+]
+],
+"a1-1-r4-w4": [
+[
+"F",
+"heureux, heureuse"
+]
+],
+"a1-1-r4-w5": [
+[
+"F",
+"espagnol, espagnole"
+]
+],
+"a1-1-r4-w6": [
+[
+"F",
+"mexicain, mexicaine"
+]
+],
+"a1-1-r4-w7": [
+[
+"F",
+"colombien, colombienne"
+]
+],
+"a1-1-r4-w8": [
+[
+"F",
+"français, française"
+]
+],
+"a1-2-r1-w1": [
+[
+"F",
+"avoir"
+]
+],
+"a1-2-r1-w2": [
+[
+"F",
+"le frère"
+]
+],
+"a1-2-r1-w3": [
+[
+"F",
+"la sœur"
+]
+],
+"a1-2-r1-w4": [
+[
+"F",
+"l'enfant"
+]
+],
+"a1-2-r1-w5": [
+[
+"F",
+"la voiture"
+]
+],
+"a1-2-r1-w6": [
+[
+"F",
+"la faim"
+]
+],
+"a1-2-r1-w7": [
+[
+"F",
+"le froid"
+]
+],
+"a1-2-r1-w8": [
+[
+"F",
+"l'âge"
+]
+],
+"a1-2-r2-w1": [
+[
+"F",
+"le père"
+]
+],
+"a1-2-r2-w2": [
+[
+"F",
+"la mère"
+]
+],
+"a1-2-r2-w3": [
+[
+"F",
+"les parents"
+]
+],
+"a1-2-r2-w4": [
+[
+"F",
+"le mari"
+]
+],
+"a1-2-r2-w5": [
+[
+"F",
+"la femme"
+]
+],
+"a1-2-r2-w6": [
+[
+"F",
+"la fille"
+]
+],
+"a1-2-r2-w7": [
+[
+"F",
+"le fils"
+]
+],
+"a1-2-r2-w8": [
+[
+"F",
+"le neveu"
+]
+],
+"a1-2-r3-w1": [
+[
+"F",
+"le livre"
+]
+],
+"a1-2-r3-w2": [
+[
+"F",
+"la table"
+]
+],
+"a1-2-r3-w3": [
+[
+"F",
+"la chaise"
+]
+],
+"a1-2-r3-w4": [
+[
+"F",
+"la clé"
+]
+],
+"a1-2-r3-w5": [
+[
+"F",
+"le chien"
+]
+],
+"a1-2-r3-w6": [
+[
+"F",
+"le chat"
+]
+],
+"a1-2-r3-w7": [
+[
+"F",
+"la maison"
+]
+],
+"a1-2-r3-w8": [
+[
+"F",
+"le jardin"
+]
+],
+"a1-2-r4-w1": [
+[
+"F",
+"le cadeau"
+]
+],
+"a1-2-r4-w2": [
+[
+"F",
+"le gâteau"
+]
+],
+"a1-2-r4-w3": [
+[
+"F",
+"le jeu"
+]
+],
+"a1-2-r4-w4": [
+[
+"F",
+"l'animal"
+]
+],
+"a1-2-r4-w5": [
+[
+"F",
+"le journal"
+]
+],
+"a1-2-r4-w6": [
+[
+"F",
+"le prix"
+]
+],
+"a1-2-r4-w7": [
+[
+"F",
+"la photo"
+]
+],
+"a1-2-r4-w8": [
+[
+"F",
+"le pays"
+]
+],
+"a1-3-r1-w1": [
+[
+"F",
+"le pain"
+]
+],
+"a1-3-r1-w2": [
+[
+"F",
+"le café"
+]
+],
+"a1-3-r1-w3": [
+[
+"F",
+"le lait"
+]
+],
+"a1-3-r1-w4": [
+[
+"F",
+"l'eau"
+]
+],
+"a1-3-r1-w5": [
+[
+"F",
+"la confiture"
+]
+],
+"a1-3-r1-w6": [
+[
+"F",
+"le fromage"
+]
+],
+"a1-3-r1-w7": [
+[
+"F",
+"le beurre"
+]
+],
+"a1-3-r1-w8": [
+[
+"F",
+"les œufs"
+]
+],
+"a1-3-r2-w1": [
+[
+"F",
+"la carte"
+]
+],
+"a1-3-r2-w2": [
+[
+"F",
+"l'addition"
+]
+],
+"a1-3-r2-w3": [
+[
+"F",
+"le serveur"
+]
+],
+"a1-3-r2-w4": [
+[
+"F",
+"le thé"
+]
+],
+"a1-3-r2-w5": [
+[
+"F",
+"le sucre"
+]
+],
+"a1-3-r2-w6": [
+[
+"F",
+"le verre"
+]
+],
+"a1-3-r2-w7": [
+[
+"F",
+"la bouteille"
+]
+],
+"a1-3-r2-w8": [
+[
+"F",
+"payer"
+]
+],
+"a1-3-r3-w1": [
+[
+"F",
+"la viande"
+]
+],
+"a1-3-r3-w2": [
+[
+"F",
+"le poisson"
+]
+],
+"a1-3-r3-w3": [
+[
+"F",
+"la salade"
+]
+],
+"a1-3-r3-w4": [
+[
+"F",
+"le riz"
+]
+],
+"a1-3-r3-w5": [
+[
+"F",
+"le légume"
+]
+],
+"a1-3-r3-w6": [
+[
+"F",
+"le sel"
+]
+],
+"a1-3-r3-w7": [
+[
+"F",
+"le dessert"
+]
+],
+"a1-3-r3-w8": [
+[
+"F",
+"l'alcool"
+]
+],
+"a1-3-r4-w1": [
+[
+"F",
+"manger"
+]
+],
+"a1-3-r4-w2": [
+[
+"F",
+"parler"
+]
+],
+"a1-3-r4-w3": [
+[
+"F",
+"aimer"
+]
+],
+"a1-3-r4-w4": [
+[
+"F",
+"commander"
+]
+],
+"a1-3-r4-w5": [
+[
+"F",
+"chercher"
+]
+],
+"a1-3-r4-w6": [
+[
+"F",
+"travailler"
+]
+],
+"a1-3-r4-w7": [
+[
+"F",
+"regarder"
+]
+],
+"a1-3-r4-w8": [
+[
+"F",
+"le client"
+]
+],
+"a1-1-r1-p1": [
+[
+"F",
+"Je parle espagnol."
+]
+],
+"a1-1-r1-p2": [
+[
+"F",
+"Ana habite à Lyon. Elle parle français."
+]
+],
+"a1-1-r1-p3": [
+[
+"F",
+"Nous parlons français."
+]
+],
+"a1-1-r1-f1": [
+[
+"F",
+"Paul et Marc ? Ils parlent espagnol."
+]
+],
+"a1-1-r1-f2": [
+[
+"F",
+"Ana et Léa ? Elles habitent à Paris."
+]
+],
+"a1-1-r1-o1": [
+[
+"F",
+"Je parle un peu français"
+]
+],
+"a1-1-r1-o2": [
+[
+"F",
+"Vous habitez à Paris"
+]
+],
+"a1-1-r1-t1": [
+[
+"F",
+"Je parle espagnol"
+]
+],
+"a1-1-r1-t2": [
+[
+"F",
+"Nous habitons à Paris"
+]
+],
+"a1-1-r2-p1": [
+[
+"F",
+"Je suis étudiante."
+]
+],
+"a1-1-r2-p2": [
+[
+"F",
+"Nous sommes à Paris."
+]
+],
+"a1-1-r2-p3": [
+[
+"F",
+"Ils sont fatigués."
+]
+],
+"a1-1-r2-f1": [
+[
+"F",
+"Tu es en retard."
+]
+],
+"a1-1-r2-f2": [
+[
+"F",
+"Vous êtes médecin ?"
+]
+],
+"a1-1-r2-o1": [
+[
+"F",
+"Elle est professeure à Lyon"
+]
+],
+"a1-1-r2-o2": [
+[
+"F",
+"Nous sommes ici pour le cours"
+]
+],
+"a1-1-r2-t1": [
+[
+"F",
+"Je suis fatiguée"
+]
+],
+"a1-1-r2-t2": [
+[
+"F",
+"Tu es étudiante"
+]
+],
+"a1-1-r3-p1": [
+[
+"F",
+"Salut, ça va ?"
+]
+],
+"a1-1-r3-p2": [
+[
+"F",
+"Comment allez-vous ?"
+]
+],
+"a1-1-r3-p3": [
+[
+"F",
+"Vous êtes prêts ?"
+]
+],
+"a1-1-r3-f1": [
+[
+"F",
+"Un café, s'il vous plaît."
+]
+],
+"a1-1-r3-f2": [
+[
+"F",
+"Tu es content ?"
+]
+],
+"a1-1-r3-o1": [
+[
+"F",
+"Merci et bonne journée madame"
+]
+],
+"a1-1-r3-o2": [
+[
+"F",
+"Bonsoir monsieur comment allez-vous"
+]
+],
+"a1-1-r3-t1": [
+[
+"F",
+"Comment allez-vous"
+]
+],
+"a1-1-r3-t2": [
+[
+"F",
+"Salut ça va"
+]
+],
+"a1-1-r4-p1": [
+[
+"F",
+"Ana est espagnole."
+]
+],
+"a1-1-r4-p2": [
+[
+"F",
+"Paul est français."
+]
+],
+"a1-1-r4-p3": [
+[
+"F",
+"Lucía est colombienne."
+]
+],
+"a1-1-r4-f1": [
+[
+"F",
+"Elle est petite."
+]
+],
+"a1-1-r4-f2": [
+[
+"F",
+"Léa est heureuse."
+]
+],
+"a1-1-r4-o1": [
+[
+"F",
+"Ma voisine est jeune et grande"
+]
+],
+"a1-1-r4-o2": [
+[
+"F",
+"Elle est mexicaine et très heureuse"
+]
+],
+"a1-1-r4-t1": [
+[
+"F",
+"Elle est colombienne"
+]
+],
+"a1-1-r4-t2": [
+[
+"F",
+"Pablo est grand"
+]
+],
+"a1-2-r1-p1": [
+[
+"F",
+"Elle a trente ans."
+]
+],
+"a1-2-r1-p2": [
+[
+"F",
+"Nous avons une voiture."
+]
+],
+"a1-2-r1-p3": [
+[
+"F",
+"J'ai deux frères."
+]
+],
+"a1-2-r1-f1": [
+[
+"F",
+"Tu as faim ?"
+]
+],
+"a1-2-r1-f2": [
+[
+"F",
+"Ils ont trois enfants."
+]
+],
+"a1-2-r1-o1": [
+[
+"F",
+"Vous avez des enfants"
+]
+],
+"a1-2-r1-o2": [
+[
+"F",
+"J'ai une sœur et un frère"
+]
+],
+"a1-2-r1-t1": [
+[
+"F",
+"J'ai froid"
+]
+],
+"a1-2-r1-t2": [
+[
+"F",
+"Quel âge as-tu"
+]
+],
+"a1-2-r2-p1": [
+[
+"F",
+"Ma mère est mexicaine."
+]
+],
+"a1-2-r2-p2": [
+[
+"F",
+"Voici mes parents."
+]
+],
+"a1-2-r2-p3": [
+[
+"F",
+"C'est mon amie Léa."
+]
+],
+"a1-2-r2-f1": [
+[
+"F",
+"J'ai un frère. Mon frère a dix ans."
+]
+],
+"a1-2-r2-f2": [
+[
+"F",
+"Paul a une fille. Sa fille est petite."
+]
+],
+"a1-2-r2-o1": [
+[
+"F",
+"Mes parents habitent à Madrid"
+]
+],
+"a1-2-r2-o2": [
+[
+"F",
+"Ton mari est français"
+]
+],
+"a1-2-r2-t1": [
+[
+"F",
+"Ma sœur est grande"
+]
+],
+"a1-2-r2-t2": [
+[
+"F",
+"Où est ta mère"
+]
+],
+"a1-2-r3-p1": [
+[
+"F",
+"C'est une table."
+]
+],
+"a1-2-r3-p2": [
+[
+"F",
+"J'ai des amis à Lyon."
+]
+],
+"a1-2-r3-p3": [
+[
+"F",
+"Il a un chien."
+]
+],
+"a1-2-r3-f1": [
+[
+"F",
+"Nous avons une voiture."
+]
+],
+"a1-2-r3-f2": [
+[
+"F",
+"Elle a des chats."
+]
+],
+"a1-2-r3-o1": [
+[
+"F",
+"J'ai un chien et des chats"
+]
+],
+"a1-2-r3-o2": [
+[
+"F",
+"C'est une maison avec un jardin"
+]
+],
+"a1-2-r3-t1": [
+[
+"F",
+"J'ai des amis à Paris"
+]
+],
+"a1-2-r3-t2": [
+[
+"F",
+"C'est un livre"
+]
+],
+"a1-2-r4-p1": [
+[
+"F",
+"Voici les photos."
+]
+],
+"a1-2-r4-p2": [
+[
+"F",
+"Il a des animaux."
+]
+],
+"a1-2-r4-p3": [
+[
+"F",
+"Elle achète deux gâteaux."
+]
+],
+"a1-2-r4-f1": [
+[
+"F",
+"un jeu, des jeux"
+]
+],
+"a1-2-r4-f2": [
+[
+"F",
+"un pays, des pays"
+]
+],
+"a1-2-r4-o1": [
+[
+"F",
+"Les enfants ont des cadeaux"
+]
+],
+"a1-2-r4-o2": [
+[
+"F",
+"Nous avons des journaux et des livres"
+]
+],
+"a1-2-r4-t1": [
+[
+"F",
+"Les enfants ont des cadeaux"
+]
+],
+"a1-2-r4-t2": [
+[
+"F",
+"Les gâteaux sont petits"
+]
+],
+"a1-3-r1-p1": [
+[
+"F",
+"Je voudrais du pain."
+]
+],
+"a1-3-r1-p2": [
+[
+"F",
+"Elle boit de l'eau."
+]
+],
+"a1-3-r1-p3": [
+[
+"F",
+"Nous mangeons des œufs."
+]
+],
+"a1-3-r1-f1": [
+[
+"F",
+"Je voudrais de la confiture."
+]
+],
+"a1-3-r1-f2": [
+[
+"F",
+"Il prend du lait."
+]
+],
+"a1-3-r1-o1": [
+[
+"F",
+"Je voudrais de l'eau"
+]
+],
+"a1-3-r1-o2": [
+[
+"F",
+"Nous prenons du café avec du lait"
+]
+],
+"a1-3-r1-t1": [
+[
+"F",
+"Je bois de l'eau"
+]
+],
+"a1-3-r1-t2": [
+[
+"F",
+"Elle mange du pain avec du beurre"
+]
+],
+"a1-3-r2-p1": [
+[
+"F",
+"Je voudrais un thé, s'il vous plaît."
+]
+],
+"a1-3-r2-p2": [
+[
+"F",
+"Je voudrais payer."
+]
+],
+"a1-3-r2-p3": [
+[
+"F",
+"Je vais prendre un café."
+]
+],
+"a1-3-r2-f1": [
+[
+"F",
+"Je voudrais l'addition."
+]
+],
+"a1-3-r2-f2": [
+[
+"F",
+"Un verre d'eau, s'il vous plaît, monsieur."
+]
+],
+"a1-3-r2-o1": [
+[
+"F",
+"Je voudrais voir la carte"
+]
+],
+"a1-3-r2-o2": [
+[
+"F",
+"Je vais prendre un thé"
+]
+],
+"a1-3-r2-t1": [
+[
+"F",
+"Je voudrais payer"
+]
+],
+"a1-3-r2-t2": [
+[
+"F",
+"L'addition s'il vous plaît"
+]
+],
+"a1-3-r3-p1": [
+[
+"F",
+"Je ne mange pas de viande."
+]
+],
+"a1-3-r3-p2": [
+[
+"F",
+"Il n'y a pas d'eau."
+]
+],
+"a1-3-r3-p3": [
+[
+"F",
+"Je n'aime pas le poisson."
+]
+],
+"a1-3-r3-f1": [
+[
+"F",
+"Elle ne boit pas d'alcool."
+]
+],
+"a1-3-r3-f2": [
+[
+"F",
+"Nous n'avons pas de dessert."
+]
+],
+"a1-3-r3-o1": [
+[
+"F",
+"Je ne mange pas de viande"
+]
+],
+"a1-3-r3-o2": [
+[
+"F",
+"Il n'a pas de voiture"
+]
+],
+"a1-3-r3-t1": [
+[
+"F",
+"Je ne bois pas de café"
+]
+],
+"a1-3-r3-t2": [
+[
+"F",
+"Je n'ai pas de frères"
+]
+],
+"a1-3-r4-p1": [
+[
+"F",
+"Tu commandes un café ?"
+]
+],
+"a1-3-r4-p2": [
+[
+"F",
+"Nous mangeons au restaurant."
+]
+],
+"a1-3-r4-p3": [
+[
+"F",
+"Ils parlent français."
+]
+],
+"a1-3-r4-f1": [
+[
+"F",
+"Vous travaillez ici ?"
+]
+],
+"a1-3-r4-f2": [
+[
+"F",
+"J'aime le fromage."
+]
+],
+"a1-3-r4-o1": [
+[
+"F",
+"Elle cherche une table libre"
+]
+],
+"a1-3-r4-o2": [
+[
+"F",
+"Nous regardons la carte"
+]
+],
+"a1-3-r4-t1": [
+[
+"F",
+"J'aime le pain"
+]
+],
+"a1-3-r4-t2": [
+[
+"F",
+"Tu travailles ici"
+]
+],
+"a1-1-r1-d": [
+[
+"M",
+"Bonjour ! Vous parlez français ?"
+],
+[
+"F",
+"Un peu. Je parle espagnol et anglais."
+],
+[
+"M",
+"Vous habitez à Paris ?"
+],
+[
+"F",
+"Non, j'habite à Lyon."
+]
+],
+"a1-1-r1-m": [
+[
+"F",
+"Je parle espagnol et un peu français. J'habite à Lyon."
+]
+],
+"a1-1-r2-d": [
+[
+"M",
+"Bonjour, vous êtes madame Ruiz ?"
+],
+[
+"F",
+"Oui, c'est moi. Je suis en retard, excusez-moi."
+],
+[
+"M",
+"Ce n'est pas grave. Vous êtes étudiante ?"
+],
+[
+"F",
+"Non, je suis médecin."
+]
+],
+"a1-1-r2-m": [
+[
+"F",
+"Je suis étudiante. Aujourd'hui, je suis contente."
+]
+],
+"a1-1-r3-d": [
+[
+"M",
+"Bonjour madame, comment allez-vous ?"
+],
+[
+"F",
+"Très bien, merci. Et vous ?"
+],
+[
+"M",
+"Bien, merci. Je suis Paul, votre voisin."
+],
+[
+"F",
+"Enchantée ! On peut se dire « tu » ?"
+]
+],
+"a1-1-r3-m": [
+[
+"F",
+"Bonjour monsieur, comment allez-vous ? Moi, je vais bien, merci."
+]
+],
+"a1-1-r4-d": [
+[
+"M",
+"Tu es espagnole ?"
+],
+[
+"F",
+"Non, je suis colombienne. Et toi ?"
+],
+[
+"M",
+"Je suis français, mais ma mère est italienne."
+],
+[
+"F",
+"Ah, super !"
+]
+],
+"a1-1-r4-m": [
+[
+"F",
+"Mon amie Lucía est colombienne. Elle est jeune et très heureuse."
+]
+],
+"a1-2-r1-d": [
+[
+"F",
+"Tu as des frères et sœurs ?"
+],
+[
+"M",
+"Oui, j'ai un frère et deux sœurs."
+],
+[
+"F",
+"Quel âge a ton frère ?"
+],
+[
+"M",
+"Il a vingt ans."
+]
+],
+"a1-2-r1-m": [
+[
+"F",
+"J'ai trente ans. J'ai une sœur et deux frères."
+]
+],
+"a1-2-r2-d": [
+[
+"M",
+"C'est qui, sur la photo ?"
+],
+[
+"F",
+"C'est ma sœur avec son mari."
+],
+[
+"M",
+"Et les enfants ?"
+],
+[
+"F",
+"Ce sont mes neveux."
+]
+],
+"a1-2-r2-m": [
+[
+"F",
+"Ma mère habite à Madrid. Mon frère est étudiant."
+]
+],
+"a1-2-r3-d": [
+[
+"F",
+"Vous avez des animaux ?"
+],
+[
+"M",
+"Oui, nous avons un chien et des chats."
+],
+[
+"F",
+"Et vous avez une maison ?"
+],
+[
+"M",
+"Oui, une maison avec un jardin."
+]
+],
+"a1-2-r3-m": [
+[
+"F",
+"J'ai un chat et des livres. J'ai une table et quatre chaises."
+]
+],
+"a1-2-r4-d": [
+[
+"M",
+"C'est ton anniversaire ?"
+],
+[
+"F",
+"Oui ! J'ai des cadeaux."
+],
+[
+"M",
+"Et des gâteaux ?"
+],
+[
+"F",
+"Oui, deux gâteaux pour dix enfants !"
+]
+],
+"a1-2-r4-m": [
+[
+"F",
+"J'ai des photos et des jeux. Mes neveux ont des livres."
+]
+],
+"a1-3-r1-d": [
+[
+"M",
+"Bonjour, vous désirez ?"
+],
+[
+"F",
+"Bonjour, je voudrais du pain avec de la confiture, s'il vous plaît."
+],
+[
+"M",
+"Et comme boisson ?"
+],
+[
+"F",
+"Je vais prendre du café avec du lait."
+]
+],
+"a1-3-r1-m": [
+[
+"F",
+"Bonjour, je voudrais du pain avec du beurre, s'il vous plaît. Je vais prendre de l'eau."
+]
+],
+"a1-3-r2-d": [
+[
+"M",
+"Bonjour madame, vous avez choisi ?"
+],
+[
+"F",
+"Oui, je vais prendre un thé."
+],
+[
+"M",
+"Avec du sucre ?"
+],
+[
+"F",
+"Non merci. Et je voudrais l'addition, s'il vous plaît."
+]
+],
+"a1-3-r2-m": [
+[
+"F",
+"Bonjour, je voudrais un thé, s'il vous plaît. Et je voudrais l'addition, merci."
+]
+],
+"a1-3-r3-d": [
+[
+"F",
+"Vous avez de la salade ?"
+],
+[
+"M",
+"Désolé, nous n'avons pas de salade aujourd'hui."
+],
+[
+"F",
+"Alors, du poisson avec du riz, s'il vous plaît."
+],
+[
+"M",
+"Très bien. Un dessert ?"
+],
+[
+"F",
+"Non, pas de dessert, merci."
+]
+],
+"a1-3-r3-m": [
+[
+"F",
+"Je ne mange pas de viande. Je ne bois pas d'alcool."
+]
+],
+"a1-3-r4-d": [
+[
+"F",
+"Tu travailles ici ?"
+],
+[
+"M",
+"Oui, je travaille au café le matin."
+],
+[
+"F",
+"Et tu aimes ?"
+],
+[
+"M",
+"Oui, j'aime parler avec les clients."
+]
+],
+"a1-3-r4-m": [
+[
+"F",
+"J'aime le café et le fromage. Je travaille à Lyon."
+]
+]
+}

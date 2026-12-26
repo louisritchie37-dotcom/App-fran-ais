@@ -58,3 +58,4 @@ nav [aria-current]{border-color:var(--main);font-weight:800}
 label{font-weight:600}input:not([type=text]){width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:54px}form input{margin-top:4px}
 .forms b{font-size:21px}.hero h1{outline:0}
 .seq b{white-space:nowrap}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.times input{min-width:0;-webkit-appearance:none;appearance:none}

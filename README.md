@@ -4,7 +4,7 @@ Application web pour apprendre le français (A1-A2), avec règles et consignes t
 
 - **Sans compilation** : HTML, CSS et JavaScript. Pour tester : `python3 -m http.server` puis http://localhost:8000
 - **Contenu** : `content/programme.mjs` (20 unités, 80 règles) et `content/lecons-a1.mjs` (leçons rédigées). Après une modification : `node scripts/build-content.mjs`, qui vérifie tout et régénère `content/contenu.json`. Ne pas changer les identifiants d'une leçon déjà utilisée : la progression s'y rattache.
-- **Supabase** : `supabase/migrations` (tables et règles d'accès) et `supabase/functions/join` (création de compte avec code d'invitation).
+- **Supabase** : `supabase/migrations` (tables et règles d'accès) `supabase/functions/join` (création de compte avec code d'invitation) et `supabase/functions/push` (rappels).
 - **Mise en ligne** : GitHub Pages (Settings > Pages > Deploy from a branch > main, / (root)) ou Netlify.
 
 ## Nouveau code d'invitation
@@ -13,8 +13,16 @@ Dans l'éditeur SQL de Supabase (remplacer le code, toujours en majuscules) :
     insert into public.invites (code_hash, label, max_uses)
     values (encode(sha256('MON-CODE'::bytea), 'hex'), 'Amis', 10);
 
-## Mot de passe oublié
-L'appli n'envoie pas de courriel. Supprimer le compte dans Supabase (Authentication > Users) efface aussi sa progression ; pour la garder, changer le mot de passe avec l'API d'administration.
+## Comptes
+Identifiant et mot de passe, sans adresse électronique. Supabase exige une adresse : l'appli en fabrique une (`identifiant@appli-francais.invalid`), qui n'existe pas.
+
+Mot de passe oublié : l'appli n'envoie pas de courriel. Dans l'éditeur SQL de Supabase :
+
+    update auth.users set encrypted_password = extensions.crypt('NOUVEAU-MOT-DE-PASSE', extensions.gen_salt('bf'))
+    where email = 'identifiant@appli-francais.invalid';
+
+## Rappels
+Deux notifications par jour, aux heures choisies sur chaque appareil. Une tâche `pg_cron` appelle toutes les 5 minutes la fonction `push`, qui envoie les rappels dus. Les clés d'envoi sont générées par la fonction et restent dans `app_secrets`, lisible seulement par le serveur. Sur iPhone, il faut iOS 16.4 ou plus et l'appli installée sur l'écran d'accueil.
 
 ## Crédits
 supabase-js et ts-fsrs (MIT), police Figtree (OFL) : voir `vendor/LICENCES.txt`.

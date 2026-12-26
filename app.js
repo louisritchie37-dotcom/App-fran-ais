@@ -4,8 +4,9 @@ const sb = window.supabase.createClient(url, key);
 const F = window.FSRS, sched = F.fsrs(F.generatorParameters({ enable_fuzz: true, enable_short_term: false }));
 const A = document.getElementById("app"), $ = (s, r = document) => r.querySelector(s);
 const CAT = { G: "Grammaire", C: "Communiquer", V: "Vocabulaire et verbes" };
-const REVIEW_MAX = 20;
-let C, uid = null, email = "", D, R = null;
+const REVIEW_MAX = 20, DOMAIN = "@appli-francais.invalid";
+const LOCAL = !!window.CONFIG.local; // version d'essai : ni compte ni rappels
+let C, uid = null, login = "", D, R = null;
 let ui = { v: "home", lv: "A1", cat: "", lx: "", rule: "", auth: "in", msg: null, busy: false, sync: "" };
 
 // ---------- Données locales et synchronisation
@@ -52,7 +53,7 @@ async function pull() {
 async function setUser(user) {
   if ((user?.id || null) === uid) return;
   const guest = !uid && D ? D : null;
-  uid = user?.id || null; email = user?.email || ""; open();
+  uid = user?.id || null; login = (user?.email || "").replace(DOMAIN, ""); open();
   // Une progression commencée sans compte rejoint le compte.
   if (uid && guest && (guest.results.length || guest.answers.length)) {
     guest.results.forEach(x => { D.results.push(x); push("lesson_results", x); });
@@ -159,6 +160,7 @@ const V = {
     return `<section class="hero"><div class="wrap stack">${art(u?.id)}${id ? `<div><h1 tabindex="-1">${u ? u.fr : "Révisions"}</h1><p>${title(id)[0]}</p>${es(title(id)[1])}</div><div class="row"><button class="btn" data-start="${id}">${resume ? "Reprendre" : "Commencer"}</button><span>20 à 30 min</span></div>` : `<div><h1 tabindex="-1">Tu as fini les leçons disponibles</h1>${es("Has terminado las lecciones disponibles")}</div>`}</div></section>
 <section class="wrap stack pad"><div class="week" role="img" aria-label="Jours d'entraînement : ${week.filter(w => w[2]).map(w => w[1]).join(", ") || "aucun cette semaine"}">${week.map(w => `<span class="${w[2] ? "on" : ""}">${w[0]}</span>`).join("")}</div>
 ${d ? `<div class="card row between"><div><h2>${d} carte${d > 1 ? "s" : ""} à réviser</h2>${es("Tarjetas para repasar")}</div><button class="ghost" data-start="review">Réviser</button></div>` : ""}
+${uid && !sub && canPush && Notification.permission === "default" || uid && IOS && !APP ? `<div class="card row between"><div><h2>Active tes rappels</h2>${es("Activa tus recordatorios")}</div><button class="ghost" data-v="account">Voir</button></div>` : ""}
 <h2>Le parcours</h2>${seg("lv", [["A1", "A1"], ["A2", "A2"]], ui.lv)}<div>${C.units.filter(u => u.lv === ui.lv).map(u => { const k = u.seq.filter(done).length, st = !u.seq.length ? "" : k === u.seq.length ? "done" : u.seq.includes(n) ? "now" : ""; return `<div class="unit ${st}"><div class="dot" aria-hidden="true">${u.n}</div><details ${st === "now" ? "open" : ""}><summary><h3>${u.fr}</h3><p>${u.goal}</p>${es(u.goalEs)}<p class="small">${u.seq.length ? `${k} séance${k > 1 ? "s" : ""} sur ${u.seq.length}` : "Bientôt disponible"}</p></summary>${u.seq.length ? `<ol class="seq">${u.seq.map(s => `<li><button data-start="${s}"><span>${title(s)[0]}${es(title(s)[1], "span")}</span><b>${done(s) ? "Faite" : s === n ? "À faire" : ""}</b></button></li>`).join("")}</ol>` : `<ul>${u.rules.map(r => `<li>${r.fr}${es(r.es, "div")}</li>`).join("")}</ul>`}</details></div>`; }).join("")}</div></section>`;
   },
   explore() {
@@ -173,9 +175,10 @@ ${d ? `<div class="card row between"><div><h2>${d} carte${d > 1 ? "s" : ""} à r
   },
   account() {
     const m = ui.msg ? `<div class="fb ${ui.msg[2] ? "" : "ko"}" role="alert"><p>${ui.msg[0]}</p>${es(ui.msg[1])}</div>` : "";
-    if (uid) return `<section class="wrap stack pad"><h1 tabindex="-1">${D.name ? esc(D.name) : "Mon compte"}</h1><p>Connecté avec ${esc(email)}</p><p role="status">${D.q.length ? "Des réponses attendent la connexion pour être envoyées." : "Ta progression est enregistrée en ligne."}</p>${es(D.q.length ? "Hay respuestas pendientes de enviar." : "Tu progreso está guardado en línea.")}${m}<div class="row">${D.q.length ? '<button class="btn" data-a="resync">Envoyer maintenant</button>' : ""}<button class="ghost" data-a="out">Se déconnecter</button></div></section>`;
-    const up = ui.auth === "up", inp = (id, l, e, t, ac, x = "") => `<div><label for="${id}">${l} ${es(e, "span")}</label><input id="${id}" name="${id}" type="${t}" autocomplete="${ac}" required ${x}></div>`;
-    return `<section class="wrap stack pad"><h1 tabindex="-1">Mon compte</h1><p>Avec un compte, tu retrouves ta progression sur tous tes appareils.</p>${es("Con una cuenta, encuentras tu progreso en todos tus dispositivos.")}${seg("auth", [["in", "Se connecter"], ["up", "Créer un compte"]], ui.auth)}<form id="auth" class="stack">${up ? inp("invite", "Code d'invitation", "Código de invitación", "text", "off", 'autocapitalize="characters"') + inp("name", "Prénom", "Nombre", "text", "given-name", 'maxlength="60"') : ""}${inp("email", "Adresse électronique", "Correo electrónico", "email", "email")}${inp("password", `Mot de passe${up ? " (8 caractères minimum)" : ""}`, up ? "Contraseña (mínimo 8 caracteres)" : "Contraseña", "password", up ? "new-password" : "current-password", up ? 'minlength="8" maxlength="72"' : "")}${m}<button class="btn" ${ui.busy ? "disabled" : ""}>${ui.busy ? "Un instant…" : up ? "Créer mon compte" : "Me connecter"}</button></form></section>`;
+    if (LOCAL) return `<section class="wrap stack pad"><h1 tabindex="-1">Mon compte</h1><p>Ceci est la version d'essai : ta progression reste sur cet appareil. Les comptes et les rappels fonctionnent dans la version en ligne.</p>${es("Esta es la versión de prueba: tu progreso se queda en este dispositivo. Las cuentas y los recordatorios funcionan en la versión en línea.")}</section>`;
+    if (uid) return `<section class="wrap stack pad"><h1 tabindex="-1">${esc(login)}</h1>${m}${remind()}<h2>Ma progression</h2><div><p role="status">${D.q.length ? "Des réponses attendent la connexion pour être envoyées." : "Ta progression est enregistrée en ligne."}</p>${es(D.q.length ? "Hay respuestas pendientes de enviar." : "Tu progreso está guardado en línea.")}</div><div class="row">${D.q.length ? '<button class="btn" data-a="resync">Envoyer maintenant</button>' : ""}<button class="ghost" data-a="out">Se déconnecter</button></div></section>`;
+    const up = ui.auth === "up";
+    return `<section class="wrap stack pad"><h1 tabindex="-1">Mon compte</h1><p>Avec un compte, tu gardes ta progression sur tous tes appareils et tu reçois des rappels.</p>${es("Con una cuenta, guardas tu progreso en todos tus dispositivos y recibes recordatorios.")}${seg("auth", [["in", "Se connecter"], ["up", "Créer un compte"]], ui.auth)}<form id="auth-${ui.auth}" class="stack" method="post" action="./">${up ? `<div><label for="invite">Code d'invitation ${es("Código de invitación", "span")}</label><input id="invite" name="invite" type="text" autocomplete="off" autocapitalize="characters" required></div>` : ""}<div><label for="username">Identifiant ${es("Usuario", "span")}</label>${up ? `<p id="uh" class="small">3 à 30 caractères : lettres sans accent, chiffres, tiret. ${es("De 3 a 30 caracteres: letras sin tilde, números, guion.", "span")}</p>` : ""}<input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required ${up ? 'minlength="3" maxlength="30" aria-describedby="uh"' : ""}></div><div><label for="password">Mot de passe ${es("Contraseña", "span")}</label>${up ? `<p id="ph" class="small">8 caractères minimum. ${es("Mínimo 8 caracteres.", "span")}</p>` : ""}<input id="password" name="password" type="password" autocomplete="${up ? "new-password" : "current-password"}" required ${up ? 'minlength="8" maxlength="72" aria-describedby="ph"' : ""}></div><div><button type="button" class="ghost" data-a="eye" aria-pressed="false">Afficher le mot de passe</button></div><p class="small">Quand ton téléphone le propose, accepte d'enregistrer l'identifiant et le mot de passe.</p>${es("Cuando el teléfono lo proponga, acepta guardar el usuario y la contraseña.")}${m}<button class="btn" type="submit">${up ? "Créer mon compte" : "Me connecter"}</button></form></section>`;
   },
   run() {
     const st = R.steps[R.i], pc = R.i / Math.max(1, R.steps.length - 1) * 100;
@@ -199,7 +202,45 @@ const K = {
   },
   dialog() { const d = C.lessons[R.id].d; return `${how(["Écoute le dialogue.", "Escucha el diálogo."])}${canSay ? `<div><button class="btn row" data-say="${esc(d.map(x => x[1]).join(" … "))}">${spk} Écouter</button></div>` : "<p>L'audio n'est pas disponible ici : lis le texte.</p>"}<details ${canSay ? "" : "open"}><summary>Lire le texte ${es("Leer el texto", "span")}</summary><div class="stack tight">${d.map(x => `<p><b>${x[0]} :</b> ${x[1]}</p>`).join("")}</div></details>${next("Répondre aux questions")}`; },
   write() { const w = C.lessons[R.id].wr; return `${how([w[0], w[1]])}<label for="prod" class="vh">Ton texte</label><textarea id="prod" rows="4" lang="fr" spellcheck="false">${esc(R.txt)}</textarea>${R.model ? `<div class="fb"><strong>Un exemple</strong><p>${w[2]}</p><p>Compare avec ton texte, puis dis-le à voix haute.</p>${es("Compara con tu texto y luego dilo en voz alta.")}${canSay ? `<button class="ghost row" data-say="${esc(w[2])}">${spk} Écouter</button>` : ""}</div>${next("C'est fait")}` : `<button class="btn" data-a="model" ${R.txt.trim() ? "" : "disabled"}>Comparer avec un exemple</button>`}`; },
-  end() { return `<div><h1 tabindex="-1">Séance terminée</h1>${es("Sesión terminada")}</div>${R.total ? `<div class="card"><p class="big">${R.good} / ${R.total}</p><p>bonnes réponses</p>${es("respuestas correctas")}</div><h2>À revoir</h2>${missed(R.miss)}` : ""}<button class="btn" data-a="close">Terminer</button>${uid ? "" : `<p>Crée un compte pour garder ta progression sur tous tes appareils.</p>${es("Crea una cuenta para guardar tu progreso en todos tus dispositivos.")}`}`; } };
+  end() { return `<div><h1 tabindex="-1">Séance terminée</h1>${es("Sesión terminada")}</div>${R.total ? `<div class="card"><p class="big">${R.good} / ${R.total}</p><p>bonnes réponses</p>${es("respuestas correctas")}</div><h2>À revoir</h2>${missed(R.miss)}` : ""}<button class="btn" data-a="close">Terminer</button>${uid || LOCAL ? "" : `<p>Crée un compte pour garder ta progression sur tous tes appareils.</p>${es("Crea una cuenta para guardar tu progreso en todos tus dispositivos.")}`}`; } };
+
+// ---------- Rappels
+const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+const APP = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const canPush = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+let sub = null; // { endpoint, t1, t2 } quand les rappels sont actifs sur cet appareil
+function remind() {
+  const t = sub || { t1: "12:30", t2: "19:00" };
+  let b;
+  if (IOS && !APP) b = `<p>Sur iPhone, installe d'abord l'appli : dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Ouvre-la ensuite depuis son icône et reviens ici.</p>${es("En iPhone, primero instala la app: en Safari, toca Compartir y luego «Añadir a pantalla de inicio». Ábrela desde su icono y vuelve aquí.")}`;
+  else if (!canPush) b = `<p>Ce navigateur ne permet pas les rappels. Essaie avec Chrome sur Android, ou installe l'appli.</p>${es("Este navegador no permite recordatorios. Prueba con Chrome en Android o instala la app.")}`;
+  else if (Notification.permission === "denied") b = `<p>Les notifications sont bloquées. Autorise-les dans les réglages de ton téléphone, puis reviens ici.</p>${es("Las notificaciones están bloqueadas. Permítelas en los ajustes del teléfono y vuelve aquí.")}`;
+  else b = `<form id="remind" class="stack"><div class="times"><div><label for="t1">Premier rappel ${es("Primer aviso", "span")}</label><input id="t1" name="t1" type="time" required value="${t.t1.slice(0, 5)}"></div><div><label for="t2">Second rappel ${es("Segundo aviso", "span")}</label><input id="t2" name="t2" type="time" required value="${t.t2.slice(0, 5)}"></div></div><div class="row"><button class="btn" type="submit">${sub ? "Enregistrer les heures" : "Activer les rappels"}</button>${sub ? '<button type="button" class="ghost tall" data-a="unremind">Désactiver</button>' : ""}</div></form>`;
+  return `<div class="card stack"><div><h2>Mes 2 rappels par jour</h2>${es("Mis 2 recordatorios al día")}</div><p role="status">${sub ? "Les rappels sont actifs sur cet appareil." : "Les rappels sont désactivés sur cet appareil."}</p>${b}</div>`;
+}
+const swReady = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error("sw")), 10000))]);
+async function loadSub() {
+  sub = null; if (LOCAL || !uid || !canPush) return;
+  try {
+    const p = await (await swReady()).pushManager.getSubscription(); if (!p || Notification.permission !== "granted") return;
+    const { data } = await sb.from("push_subscriptions").select("endpoint,t1,t2").eq("endpoint", p.endpoint).maybeSingle(); sub = data || null;
+  } catch {}
+}
+async function saveSub(t1, t2) {
+  if (await Notification.requestPermission() !== "granted") return ["Tu dois autoriser les notifications pour recevoir les rappels.", "Tienes que permitir las notificaciones para recibir los avisos."];
+  const reg = await swReady(), res = await fetch(url + "/functions/v1/push"); if (!res.ok) throw new Error("key");
+  const k = (await res.json()).key, raw = Uint8Array.from(atob(k.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt());
+  let p = await reg.pushManager.getSubscription(); if (p && !sub) { await p.unsubscribe(); p = null; }
+  p ||= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
+  const j = p.toJSON(), same = sub && sub.t1.slice(0, 5) === t1 && sub.t2.slice(0, 5) === t2;
+  const { error } = await sb.from("push_subscriptions").upsert({ endpoint: j.endpoint, user_id: uid, p256dh: j.keys.p256dh, auth: j.keys.auth, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Paris", t1, t2, ...(same ? {} : { sent1: null, sent2: null }) }, { onConflict: "endpoint" });
+  if (error) throw error;
+  sub = { endpoint: j.endpoint, t1, t2 }; return null;
+}
+async function dropSub() {
+  try { const p = canPush && await (await swReady()).pushManager.getSubscription(); if (p) { await sb.from("push_subscriptions").delete().eq("endpoint", p.endpoint); await p.unsubscribe(); } } catch {}
+  sub = null;
+}
 
 // ---------- Affichage et actions
 let showEs = read("af1:es", true);
@@ -215,7 +256,9 @@ const ACT = {
   flip() { R.flip = true; render("[data-card='1']"); }, check, model() { R.model = true; render("[data-a=next]"); },
   next() { R.i++; enter(); go("run"); }, close() { R = null; go("home"); },
   async resync() { await flush(); render(); },
-  async out() { if (D.q.length && !(await flush())) { ui.msg = ["Impossible d'envoyer tes dernières réponses. Reconnecte-toi à internet avant de te déconnecter.", "No se pudieron enviar tus últimas respuestas. Conéctate a internet antes de cerrar sesión."]; return render(); } const k = slot(); await sb.auth.signOut({ scope: "local" }); await setUser(null); try { localStorage.removeItem(k); } catch {} go("account"); } };
+  eye() { const f = $("#password"), b = $("[data-a=eye]"), on = f.type === "password"; f.type = on ? "text" : "password"; b.setAttribute("aria-pressed", on); b.textContent = on ? "Masquer le mot de passe" : "Afficher le mot de passe"; },
+  async unremind() { await dropSub(); ui.msg = ["Rappels désactivés.", "Recordatorios desactivados.", 1]; render("top"); },
+  async out() { if (D.q.length && !(await flush())) { ui.msg = ["Impossible d'envoyer tes dernières réponses. Reconnecte-toi à internet avant de te déconnecter.", "No se pudieron enviar tus últimas respuestas. Conéctate a internet antes de cerrar sesión."]; return render(); } const k = slot(); await dropSub(); await sb.auth.signOut({ scope: "local" }); await setUser(null); try { localStorage.removeItem(k); } catch {} go("account"); } };
 document.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b || b.disabled || b.type === "submit" && b.form) return; const d = b.dataset;
   if (b.id === "tr") { showEs = !showEs; write("af1:es", showEs); render(); }
@@ -229,18 +272,27 @@ document.addEventListener("click", ev => {
 });
 document.addEventListener("input", ev => { const t = ev.target; if (t.id !== "ans" && t.id !== "prod") return; R.txt = t.value; const b = $(t.id === "ans" ? "[data-a=check]" : "[data-a=model]", A); if (b) b.disabled = !R.txt.trim(); save(); });
 document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.id === "ans" && R.ok === null) { ev.preventDefault(); check(); } });
-const ERR = { invite: ["Ce code d'invitation n'est pas valable.", "Este código de invitación no es válido."], exists: ["Un compte existe déjà avec cette adresse. Connecte-toi.", "Ya existe una cuenta con este correo. Inicia sesión."], weak: ["Ce mot de passe est trop simple. Choisis-en un plus long.", "Esta contraseña es demasiado simple. Elige una más larga."], invalid: ["Vérifie l'adresse et le mot de passe.", "Revisa el correo y la contraseña."], bad: ["Adresse ou mot de passe incorrect.", "Correo o contraseña incorrectos."], net: ["Le service ne répond pas. Réessaie dans un instant.", "El servicio no responde. Inténtalo de nuevo en un momento."] };
+const ERR = { invite: ["Ce code d'invitation n'est pas valable.", "Este código de invitación no es válido."], exists: ["Cet identifiant est déjà pris. Choisis-en un autre.", "Este usuario ya existe. Elige otro."], weak: ["Ce mot de passe est trop simple. Choisis-en un plus long.", "Esta contraseña es demasiado simple. Elige una más larga."], invalid: ["Vérifie le code et le mot de passe.", "Revisa el código y la contraseña."], username: ["Cet identifiant n'est pas possible. Utilise des lettres sans accent, des chiffres ou un tiret.", "Este usuario no es válido. Usa letras sin tilde, números o guion."], bad: ["Identifiant ou mot de passe incorrect.", "Usuario o contraseña incorrectos."], net: ["Le service ne répond pas. Réessaie dans un instant.", "El servicio no responde. Inténtalo de nuevo en un momento."] };
 document.addEventListener("submit", async ev => {
   ev.preventDefault(); if (ui.busy) return;
-  const v = Object.fromEntries(new FormData(ev.target)), up = ui.auth === "up", btn = $("button", ev.target); let err = null;
+  const f = ev.target, v = Object.fromEntries(new FormData(f)), btn = $("[type=submit]", f); let err = null;
   ui.busy = true; btn.disabled = true; btn.textContent = "Un instant…";
+  if (f.id === "remind") {
+    try { err = await saveSub(v.t1, v.t2); } catch { err = ERR.net; }
+    ui.busy = false; ui.msg = err || [`Rappels enregistrés : ${v.t1} et ${v.t2}.`, `Recordatorios guardados: ${v.t1} y ${v.t2}.`, 1];
+    if (ui.v === "account") render("top"); return;
+  }
+  v.username = v.username.trim().toLowerCase();
   try {
-    if (up) { const { error } = await sb.functions.invoke("join", { body: v }); if (error) { let c = "net"; try { c = (await error.context.json()).code; } catch {} err = ERR[c] || ERR.net; } }
-    if (!err) { const { data, error } = await sb.auth.signInWithPassword({ email: v.email.trim(), password: v.password }); if (error) err = error.status === 400 ? ERR.bad : ERR.net; else await setUser(data.user); }
+    if (ui.auth === "up") { const { error } = await sb.functions.invoke("join", { body: v }); if (error) { let c = "net"; try { c = (await error.context.json()).code; } catch {} err = ERR[c] || ERR.net; } }
+    if (!err) { const { data, error } = await sb.auth.signInWithPassword({ email: v.username + DOMAIN, password: v.password }); if (error) err = error.status === 400 ? ERR.bad : ERR.net; else await setUser(data.user); }
   } catch { err = ERR.net; }
-  ui.busy = false;
-  if (!err) return go("home");
-  ui.msg = err; const keep = { ...v }; render(); for (const k in keep) { const f = document.getElementById(k); if (f && k !== "password") f.value = keep[k]; } $("#password").focus();
+  if (!err) {
+    // Propose l'enregistrement : interface dédiée sur Chrome, vraie navigation pour Safari et les autres.
+    if (window.PasswordCredential) try { await navigator.credentials.store(new PasswordCredential({ id: v.username, password: v.password })); } catch {}
+    location.reload(); ui.v = "home"; return;
+  }
+  ui.busy = false; ui.msg = err; render(); for (const k of ["invite", "username"]) { const i = document.getElementById(k); if (i) i.value = v[k] || ""; } $("#password").focus();
 });
 addEventListener("online", () => flush());
 document.addEventListener("visibilitychange", () => { if (!document.hidden && uid && ui.v !== "run" && ui.v !== "account") pull().then(() => { if (ui.v === "home" || ui.v === "progress") render(); }); });
@@ -249,10 +301,10 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && ui
   try { C = await (await fetch("content/contenu.json")).json(); }
   catch { A.innerHTML = '<div class="wrap pad"><h1>Contenu indisponible</h1><p>Vérifie ta connexion, puis recharge la page.</p></div>'; return; }
   let user = null; try { user = (await sb.auth.getSession()).data.session?.user || null; } catch {}
-  if (user) { uid = user.id; email = user.email || ""; } open();
+  if (user) { uid = user.id; login = (user.email || "").replace(DOMAIN, ""); } open();
   // Une séance enregistrée avant une mise à jour du contenu peut ne plus exister.
   if (R && !R.steps?.every(s => s.x ? C.ex[s.x] : s.c ? known(s.c) && D.cards[s.c] : true)) R = null;
-  render(); if (uid) pull().then(() => { if (ui.v === "home") render(); });
+  render(); if (uid) { pull().then(() => { if (ui.v === "home") render(); }); loadSub().then(() => { if (ui.v === "home" || ui.v === "account" && !ui.busy) render(); }); }
   sb.auth.onAuthStateChange((e, s) => { if (e === "SIGNED_OUT" && uid) setTimeout(() => setUser(null).then(() => go("home"))); });
 })();
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+if (!LOCAL && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js");

@@ -1,4 +1,4 @@
-// Crée un compte si le code d'invitation est valable. Aucun courriel n'est envoyé.
+// Cree un compte (identifiant + mot de passe) si le code d'invitation est valable. Aucun courriel n'est demande ni envoye.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const cors = {
@@ -15,10 +15,10 @@ Deno.serve(async (req) => {
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return reply(400, "invalid"); }
   const invite = String(b?.invite ?? "").trim().toUpperCase();
-  const email = String(b?.email ?? "").trim().toLowerCase();
+  const username = String(b?.username ?? "").trim().toLowerCase();
   const password = String(b?.password ?? "");
-  const name = String(b?.name ?? "").trim().slice(0, 60);
-  if (!invite || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8 || password.length > 72) return reply(400, "invalid");
+  if (!/^[a-z0-9][a-z0-9_-]{2,29}$/.test(username)) return reply(400, "username");
+  if (!invite || password.length < 8 || new TextEncoder().encode(password).length > 72) return reply(400, "invalid");
 
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(invite));
@@ -27,11 +27,14 @@ Deno.serve(async (req) => {
   if (error) return reply(500, "server");
   if (!ok) return reply(403, "invite");
 
-  const made = await db.auth.admin.createUser({ email, password, email_confirm: true });
+  // Supabase a besoin d'une adresse : on en fabrique une avec un domaine reserve qui n'existe pas.
+  const made = await db.auth.admin.createUser({ email: `${username}@appli-francais.invalid`, password, email_confirm: true });
   if (made.error) {
     await db.rpc("release_invite", { p_hash: hash });
-    return made.error.code === "email_exists" ? reply(409, "exists") : reply(400, made.error.code === "weak_password" ? "weak" : "invalid");
+    console.error("creation", made.error.code);
+    return made.error.code === "email_exists" ? reply(409, "exists") : made.error.code === "weak_password" ? reply(400, "weak") : reply(500, "server");
   }
-  await db.from("profiles").insert({ user_id: made.data.user.id, display_name: name });
+  await db.from("profiles").insert({ user_id: made.data.user.id, display_name: username });
   return reply(200, "ok");
 });
+
